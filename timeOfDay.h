@@ -32,9 +32,10 @@ namespace Kimchaewon2593093
             std::cout << "Enter hour (0~23): "; std::cin >> hour; testHour();
             std::cout << "Enter minute (0~59): "; std::cin >> minute; testMinute();
         }
+        virtual ~timeOfDay(){}
         void setHour(int h) {hour = h; testHour();}
         void setMinute(int m) {minute = m; testMinute();}        
-        void print(std::ostream& os = std::cout) const
+        virtual void print(std::ostream& os = std::cout) const 
         {
             os << std::setw(2) << std::setfill('0') << hour << ':';
             os << std::setw(2) << std::setfill('0') << minute;

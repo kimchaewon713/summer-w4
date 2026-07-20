@@ -32,19 +32,12 @@ namespace Kimchaewon2593093
             os << std::setw(2) << std::setfill('0') << p.second;
             return os;
         }
-        void print(std::ostream& os = std::cout) const
+        virtual void print(std::ostream& os = std::cout) const override
         {
             timeOfDay::print(os);//hour:minute
             os << ':';
             os << std::setw(2) << std::setfill('0') << second << std::endl;
         }
-        // public 멤버함수
-        // -생성자: 모든 멤버변수 초기화, 기본값 설정, 
-        // timeOfDay 생성자 호출, testSecond함수 호출
-        // -접근함수들: getSecond, setSecond
-        // -출력연산자<<: timeOfDay의 출력연산자를 이용, 
-        // hour:minute:second형식으로 출력, 
-        // 공백채움문자'0'설정과 출력폭 2자리설정
-        // -print(재정의)
+       
     };
 }
