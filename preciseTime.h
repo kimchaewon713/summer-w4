@@ -10,8 +10,9 @@ namespace Kimchaewon2593093
         {
             if (second > 59 || second < 0)
             {
-                std::cout << "invalid second\n";
-                std::exit(1);
+                throw timeException{"invalid second\n"};
+                // std::cout << "invalid second\n";
+                // std::exit(1);
             }
         }
         // private 멤버 
@@ -38,6 +39,10 @@ namespace Kimchaewon2593093
             os << ':';
             os << std::setw(2) << std::setfill('0') << second << std::endl;
         }
-       
+       virtual void input(std::istream& is = std::cin) override
+       {
+        timeOfDay::input(is);
+        std::cout << "Enter second(0~59): "; is >> second; testSecond();
+       }
     };
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <iomanip>
+#include "timeException.h"
 
 namespace Kimchaewon2593093
 {
@@ -13,24 +14,26 @@ namespace Kimchaewon2593093
         {
             if (hour < 0 || hour > 23)
             {
-                std::cout << "invalid hour\n";
-                std::exit(1);
+                throw timeException{"invalid hour\n"};
+                // std::cout << "invalid hour\n";
+                // std::exit(1);
             }
         }
         void testMinute()
         {
             if (minute < 0 || minute > 59)
             {
-                std::cout << "invalid minute\n";
-                std::exit(1);
+                throw timeException{"invalid minute\n"};
+                // std::cout << "invalid minute\n";
+                // std::exit(1);
             }
         }
     public:
         timeOfDay(int h = 0, int m = 0):hour{h}, minute{m}{testHour();testMinute();}
-        void input()
+        virtual void input(std::istream& is = std::cin)
         {
-            std::cout << "Enter hour (0~23): "; std::cin >> hour; testHour();
-            std::cout << "Enter minute (0~59): "; std::cin >> minute; testMinute();
+            std::cout << "Enter hour (0~23): "; is >> hour; testHour();
+            std::cout << "Enter minute (0~59): "; is >> minute; testMinute();
         }
         virtual ~timeOfDay(){}
         void setHour(int h) {hour = h; testHour();}
@@ -70,10 +73,12 @@ namespace Kimchaewon2593093
         }
         friend std::istream& operator>>(std::istream& is, timeOfDay& t)
         {
-            std::cout << "Enter hour(0~23): "; is >> t.hour; t.testHour();
-            std::cout << "Enter minute(0~59): "; is >> t.minute; t.testMinute(); 
+            t.input(is);
+            // std::cout << "Enter hour(0~23): "; is >> t.hour; t.testHour();
+            // std::cout << "Enter minute(0~59): "; is >> t.minute; t.testMinute(); 
             return is;
         }
+        //timeOfDay->preciseTime
         friend std::ostream& operator<<(std::ostream& os, const timeOfDay& t)
         {
             t.print(os);
